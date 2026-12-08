@@ -121,7 +121,7 @@ function copyParticipantLink(person: OrganizerParticipant) {
 function copyAllParticipantLinks() {
   if (!dashboard.value) return
   const lines = [
-    `🦆 *${dashboard.value.draw.title}* — Links individuais:`,
+    `*${dashboard.value.draw.title}* — Links individuais:`,
     '(Cada pessoa deve abrir APENAS o seu próprio link e criar um PIN de 4 números)',
     '',
     ...participants.value.map(
@@ -144,7 +144,7 @@ function buildWhatsAppUrl(person: OrganizerParticipant): string {
 
   const detailsBlock = extra.length > 0 ? `\n${extra.join('\n')}\n` : '\n'
   const message =
-    `🦆 Olá, *${person.name}*!\n` +
+    `Olá, *${person.name}*!\n` +
     `Seu papelzinho do *${drawTitle}* já foi sorteado!${detailsBlock}\n` +
     `Abra seu link exclusivo abaixo, crie seu PIN de 4 números e veja quem você tirou:\n${url}`
 
