@@ -37,27 +37,10 @@ onBeforeUnmount(() => {
             height="38"
             class="marreco-img"
           />
-          <div>
-            <div class="text-subtitle-1 font-weight-bold lh-tight">
-              Amigo Oculto da Marrecada
-            </div>
-            <div class="text-caption text-medium-emphasis d-none d-sm-block">
-              Sorteio justo, secreto e protegido por PIN
-            </div>
+          <div class="text-subtitle-1 font-weight-bold lh-tight">
+            Amigo Oculto da Marrecada
           </div>
         </router-link>
-
-        <v-spacer />
-
-        <v-btn
-          to="/"
-          variant="tonal"
-          color="primary"
-          size="small"
-          prepend-icon="mdi-plus-circle-outline"
-        >
-          Novo Sorteio
-        </v-btn>
       </v-container>
     </v-app-bar>
 

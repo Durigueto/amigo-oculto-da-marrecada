@@ -192,15 +192,6 @@ function formatDateTime(iso: string): string {
     <v-card class="hero-gradient pa-6 pa-md-8" elevation="3">
       <v-row align="center">
         <v-col cols="12" md="8">
-          <v-chip
-            color="secondary"
-            variant="elevated"
-            size="small"
-            class="mb-3 font-weight-bold"
-            prepend-icon="mdi-shield-check"
-          >
-            Sorteio 100% Fechado &amp; Secreto
-          </v-chip>
           <h1 class="text-h4 text-md-h3 font-weight-bold mb-3">
             Amigo Oculto da Marrecada
           </h1>
