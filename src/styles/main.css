@@ -36,11 +36,6 @@ select {
   font-size: max(1rem, 1em);
 }
 
-:focus-visible {
-  outline: 3px solid var(--accent-color);
-  outline-offset: 2px;
-}
-
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
