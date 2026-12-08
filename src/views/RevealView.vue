@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import {
-  claimOrUnlockSecretFriend,
-  fetchParticipantTicket,
-  updateParticipantWishlist,
-} from '@/services/supabase'
+import { claimOrUnlockSecretFriend, fetchParticipantTicket } from '@/services/supabase'
 import type { ParticipantTicket, UnlockFriendResponse } from '@/types/secretSanta'
 
 const props = defineProps<{
@@ -23,11 +19,6 @@ const isUnlocking = ref(false)
 const unlockedData = ref<UnlockFriendResponse | null>(null)
 const isFriendNameVisible = ref(true)
 
-const myWishlist = ref('')
-const isSavingWishlist = ref(false)
-const wishlistMessage = ref('')
-const wishlistError = ref('')
-
 async function loadTicket() {
   isLoading.value = true
   loadError.value = ''
@@ -38,7 +29,6 @@ async function loadTicket() {
   try {
     const data = await fetchParticipantTicket(props.revealToken)
     ticket.value = data
-    myWishlist.value = data.wishlist ?? ''
   } catch (err) {
     loadError.value =
       err instanceof Error
@@ -108,28 +98,6 @@ async function handleUnlockSubmit() {
     pinError.value = err instanceof Error ? err.message : 'Erro ao validar seu PIN.'
   } finally {
     isUnlocking.value = false
-  }
-}
-
-async function handleSaveWishlist() {
-  wishlistMessage.value = ''
-  wishlistError.value = ''
-  isSavingWishlist.value = true
-
-  try {
-    const saved = await updateParticipantWishlist(props.revealToken, myWishlist.value)
-    myWishlist.value = saved ?? ''
-    if (ticket.value) {
-      ticket.value.wishlist = saved
-    }
-    wishlistMessage.value = saved
-      ? 'Sua dica de presente foi salva! Quem tirou você já consegue visualizar.'
-      : 'Dica de presente removida.'
-  } catch (err) {
-    wishlistError.value =
-      err instanceof Error ? err.message : 'Não foi possível salvar sua dica.'
-  } finally {
-    isSavingWishlist.value = false
   }
 }
 
@@ -312,17 +280,6 @@ function formatEventDate(dateStr: string): string {
       <!-- Step B: Unlocked Secret Friend Card -->
       <template v-else>
         <v-card class="reveal-mystery-card pa-6 pa-md-8 text-center" elevation="4">
-          <v-chip
-            v-if="unlockedData.first_time"
-            color="white"
-            variant="tonal"
-            size="small"
-            class="mb-3 font-weight-bold"
-            prepend-icon="mdi-shield-lock-outline"
-          >
-            PIN salvo! Seu link agora está protegido
-          </v-chip>
-
           <div class="text-subtitle-1 opacity-90 mb-2">
             🤫 Psiu! Não mostre a tela para ninguém... Você tirou:
           </div>
@@ -353,92 +310,7 @@ function formatEventDate(dateStr: string): string {
             </v-btn>
           </div>
         </v-card>
-
-        <!-- Friend's Gift Tips -->
-        <v-card v-if="isFriendNameVisible" class="pa-5 pa-md-6">
-          <div class="d-flex align-center ga-2 mb-2">
-            <v-icon icon="mdi-lightbulb-on-outline" color="secondary" />
-            <h2 class="text-subtitle-1 font-weight-bold">
-              Dicas de presente de {{ unlockedData.friend_name }}
-            </h2>
-          </div>
-
-          <p v-if="unlockedData.friend_wishlist" class="text-body-1 mb-0">
-            "{{ unlockedData.friend_wishlist }}"
-          </p>
-          <p v-else class="text-body-2 text-medium-emphasis mb-0">
-            {{ unlockedData.friend_name }} ainda não escreveu nenhuma dica de presente. Volte aqui
-            mais tarde com seu PIN para conferir!
-          </p>
-        </v-card>
       </template>
-
-      <!-- Participant's Own Wishlist Form (available anytime on their link) -->
-      <v-card class="pa-5 pa-md-6">
-        <h2 id="wishlist-heading" class="text-subtitle-1 font-weight-bold mb-1">
-          🎁 Suas dicas de presente (opcional)
-        </h2>
-        <p class="text-body-2 text-medium-emphasis mb-4">
-          Ajude quem tirou <strong>você</strong>! Escreva tamanho de roupa, gostos ou ideias de
-          presente. Somente o seu amigo secreto verá esta mensagem.
-        </p>
-
-        <v-form aria-labelledby="wishlist-heading" @submit.prevent="handleSaveWishlist">
-          <v-textarea
-            v-model="myWishlist"
-            name="my_wishlist"
-            label="O que você gostaria de ganhar?"
-            hint="Ex: Camiseta tamanho G, livros de suspense, chocolate 70% ou acessórios para PC."
-            persistent-hint
-            rows="2"
-            auto-grow
-            maxlength="400"
-            counter
-            class="mb-3"
-            @update:model-value="
-              () => {
-                wishlistMessage = ''
-                wishlistError = ''
-              }
-            "
-          />
-
-          <v-alert
-            v-if="wishlistMessage"
-            type="success"
-            variant="tonal"
-            density="compact"
-            role="status"
-            class="mb-3"
-          >
-            {{ wishlistMessage }}
-          </v-alert>
-
-          <v-alert
-            v-if="wishlistError"
-            type="error"
-            variant="tonal"
-            density="compact"
-            role="alert"
-            class="mb-3"
-          >
-            {{ wishlistError }}
-          </v-alert>
-
-          <div class="d-flex justify-end">
-            <v-btn
-              type="submit"
-              color="secondary"
-              variant="tonal"
-              prepend-icon="mdi-content-save-outline"
-              :loading="isSavingWishlist"
-              :disabled="isSavingWishlist"
-            >
-              Salvar Minha Dica
-            </v-btn>
-          </div>
-        </v-form>
-      </v-card>
     </div>
   </div>
 </template>
