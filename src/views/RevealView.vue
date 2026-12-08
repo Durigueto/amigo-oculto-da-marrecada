@@ -113,99 +113,90 @@ function formatEventDate(dateStr: string): string {
 </script>
 
 <template>
-  <div class="mx-auto" style="max-width: 640px">
+  <div class="mx-auto" style="max-width: 620px">
     <!-- Loading -->
     <v-card v-if="isLoading" class="pa-8 text-center">
-      <v-progress-circular indeterminate color="primary" size="48" class="mb-4" />
-      <div class="text-h6 font-weight-medium">Buscando seu papelzinho...</div>
+      <v-progress-circular indeterminate color="primary" size="44" class="mb-4" />
+      <div class="section-title" style="font-size: 1.1rem">Buscando seu papelzinho...</div>
     </v-card>
 
     <!-- Invalid Token -->
     <v-card v-else-if="loadError" class="pa-6 pa-md-8 text-center">
-      <v-icon icon="mdi-link-off" color="error" size="56" class="mb-3" />
-      <h1 class="text-h5 font-weight-bold mb-2">Link inválido ou expirado</h1>
+      <v-icon icon="mdi-link-off" color="error" size="46" class="mb-3" />
+      <h1 class="section-title mb-2">Link inválido ou expirado</h1>
       <p class="text-body-1 text-medium-emphasis mb-6">
         {{ loadError }} Peça ao organizador da Marrecada para reenviar seu link individual.
       </p>
       <v-btn color="primary" to="/" prepend-icon="mdi-home-outline">
-        Ir para a Página Inicial
+        Ir para a página inicial
       </v-btn>
     </v-card>
 
     <!-- Participant Ticket -->
-    <div v-else-if="ticket" class="d-flex flex-column ga-5">
+    <div v-else-if="ticket" class="d-flex flex-column ga-6">
       <!-- Greeting Header -->
-      <v-card class="hero-gradient pa-6">
-        <div class="d-flex align-center ga-3 mb-3">
-          <img
-            src="/marreco.png"
-            alt="Marreco Natalino"
-            width="48"
-            height="48"
-            class="marreco-img"
-          />
+      <section class="hero-panel pa-6 pa-md-7">
+        <div class="d-flex align-center ga-4 mb-4">
+          <div class="hero-emblem hero-emblem--sm">
+            <img
+              src="/marreco.png"
+              alt="Marreco Natalino"
+              width="54"
+              height="54"
+              class="marreco-img"
+            />
+          </div>
           <div>
-            <div class="text-overline opacity-90 lh-tight">
-              {{ ticket.draw.title }}
-            </div>
-            <h1 class="text-h5 font-weight-bold">
-              Olá, {{ ticket.participant_name }}!
-            </h1>
+            <p class="eyebrow eyebrow--light mb-1">{{ ticket.draw.title }}</p>
+            <h1 class="text-h5 font-weight-bold mb-0">Olá, {{ ticket.participant_name }}!</h1>
           </div>
         </div>
 
-        <div class="d-flex flex-wrap ga-2 mt-2">
-          <v-chip
-            v-if="ticket.draw.suggested_value"
-            size="small"
-            variant="tonal"
-            color="white"
-            prepend-icon="mdi-cash-multiple"
-          >
-            Valor: {{ ticket.draw.suggested_value }}
-          </v-chip>
-          <v-chip
-            v-if="ticket.draw.event_date"
-            size="small"
-            variant="tonal"
-            color="white"
-            prepend-icon="mdi-calendar-star"
-          >
-            {{ formatEventDate(ticket.draw.event_date) }}
-          </v-chip>
+        <div
+          v-if="ticket.draw.suggested_value || ticket.draw.event_date"
+          class="hero-meta mt-4"
+        >
+          <div v-if="ticket.draw.suggested_value" class="meta-item">
+            <span class="meta-label">Valor sugerido</span>
+            <span>{{ ticket.draw.suggested_value }}</span>
+          </div>
+          <div v-if="ticket.draw.event_date" class="meta-item">
+            <span class="meta-label">Data</span>
+            <span>{{ formatEventDate(ticket.draw.event_date) }}</span>
+          </div>
         </div>
 
-        <p v-if="ticket.draw.notes" class="text-body-2 opacity-90 mt-3 mb-0">
+        <p v-if="ticket.draw.notes" class="hero-lead mt-4 mb-0">
           {{ ticket.draw.notes }}
         </p>
-      </v-card>
+      </section>
 
       <!-- Step A: Locked / First-Time PIN Form -->
-      <v-card v-if="!unlockedData" class="pa-6 pa-md-7">
-        <div class="d-flex align-center ga-3 mb-2">
-          <v-avatar :color="isFirstAccess ? 'secondary' : 'primary'" variant="tonal">
-            <v-icon :icon="isFirstAccess ? 'mdi-key-plus' : 'mdi-lock-outline'" />
-          </v-avatar>
-          <h2 id="pin-form-heading" class="text-h6 font-weight-bold">
+      <v-card v-if="!unlockedData" class="pa-6 pa-md-8">
+        <div class="mb-5">
+          <p class="eyebrow mb-2">
+            {{ isFirstAccess ? 'Primeiro acesso' : 'Acesso protegido' }}
+          </p>
+          <h2 id="pin-form-heading" class="section-title mb-3">
             {{
               isFirstAccess
-                ? '1º Acesso: Crie seu PIN de 4 números'
-                : 'Papelzinho Protegido por PIN'
+                ? 'Crie seu PIN de 4 números'
+                : 'Digite seu PIN para revelar'
             }}
           </h2>
-        </div>
 
-        <p class="text-body-2 text-medium-emphasis mb-5">
-          <template v-if="isFirstAccess">
-            Confirme que você é <strong>{{ ticket.participant_name }}</strong> criando um PIN de
-            <strong>4 números</strong>. Assim ninguém mais poderá espiar seu link, e você poderá
-            consultar quem tirou sempre que precisar!
-          </template>
-          <template v-else>
-            Digite o <strong>PIN de 4 números</strong> que você cadastrou no primeiro acesso para
-            revelar novamente seu amigo oculto.
-          </template>
-        </p>
+          <p class="text-body-2 text-medium-emphasis mb-0">
+            <template v-if="isFirstAccess">
+              Confirme que você é <strong>{{ ticket.participant_name }}</strong> criando um PIN de
+              <strong>4 números</strong>. Assim ninguém mais poderá espiar seu link, e você poderá
+              consultar quem tirou sempre que precisar.
+            </template>
+            <template v-else>
+              Digite o <strong>PIN de 4 números</strong> que você cadastrou no primeiro acesso para
+              revelar novamente seu amigo oculto.
+            </template>
+          </p>
+        </div>
 
         <v-alert
           v-if="ticket.is_locked"
@@ -241,7 +232,7 @@ function formatEventDate(dateStr: string): string {
             spellcheck="false"
             enterkeyhint="done"
             :error-messages="pinError ? [pinError] : []"
-            class="pin-single-input mb-4"
+            class="pin-single-input mb-5"
             @update:model-value="handlePinInput"
             @blur="validatePinOnBlur"
           >
@@ -261,17 +252,17 @@ function formatEventDate(dateStr: string): string {
           <v-btn
             type="submit"
             color="primary"
+            variant="flat"
             size="x-large"
             block
             :prepend-icon="isFirstAccess ? 'mdi-gift-open-outline' : 'mdi-lock-open-check-outline'"
             :loading="isUnlocking"
             :disabled="isUnlocking"
-            class="font-weight-bold"
           >
             {{
               isFirstAccess
-                ? 'Salvar PIN e Ver Quem Eu Tirei'
-                : 'Destravar Meu Amigo Oculto'
+                ? 'Salvar PIN e ver quem eu tirei'
+                : 'Destravar meu amigo oculto'
             }}
           </v-btn>
         </v-form>
@@ -279,48 +270,31 @@ function formatEventDate(dateStr: string): string {
 
       <!-- Step B: Unlocked Secret Friend Card -->
       <template v-else>
-        <v-card class="reveal-mystery-card pa-6 pa-md-8 text-center" elevation="4">
-          <div class="text-subtitle-1 opacity-90 mb-2">
-            🤫 Psiu! Não mostre a tela para ninguém... Você tirou:
+        <section class="reveal-card pa-6 pa-md-8 text-center">
+          <p class="eyebrow eyebrow--light mb-3">Psiu, não mostre a tela</p>
+          <p class="reveal-kicker mb-4">Você tirou</p>
+
+          <div v-if="isFriendNameVisible" class="reveal-name">
+            {{ unlockedData.friend_name }}
+          </div>
+          <div v-else class="reveal-name reveal-name--hidden">
+            Nome oculto na tela
           </div>
 
-          <v-sheet
-            rounded="xl"
-            color="rgba(255, 255, 255, 0.16)"
-            class="pa-6 my-4 backdrop-card"
-          >
-            <div v-if="isFriendNameVisible" class="text-h3 font-weight-black tracking-wide">
-              🎁 {{ unlockedData.friend_name }}
-            </div>
-            <div v-else class="text-h5 font-weight-bold opacity-85 py-2">
-              🙈 Nome oculto na tela
-            </div>
-          </v-sheet>
-
-          <div class="d-flex flex-wrap justify-center ga-3 mt-4">
+          <div class="d-flex flex-wrap justify-center ga-3 mt-7">
             <v-btn
               type="button"
               color="white"
-              variant="tonal"
+              variant="outlined"
               :prepend-icon="isFriendNameVisible ? 'mdi-eye-off-outline' : 'mdi-eye-outline'"
               :aria-pressed="!isFriendNameVisible"
               @click="isFriendNameVisible = !isFriendNameVisible"
             >
-              {{ isFriendNameVisible ? 'Esconder Nome na Tela' : 'Mostrar Nome Novamente' }}
+              {{ isFriendNameVisible ? 'Esconder nome' : 'Mostrar nome novamente' }}
             </v-btn>
           </div>
-        </v-card>
+        </section>
       </template>
     </div>
   </div>
 </template>
-
-<style scoped>
-.lh-tight {
-  line-height: 1.2;
-}
-
-.backdrop-card {
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-</style>

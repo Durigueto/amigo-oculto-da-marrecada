@@ -187,70 +187,65 @@ function formatDateTime(iso: string): string {
 </script>
 
 <template>
-  <div class="d-flex flex-column ga-6">
-    <!-- Hero Banner -->
-    <v-card class="hero-gradient pa-6 pa-md-8" elevation="3">
-      <v-row align="center">
-        <v-col cols="12" md="8">
-          <h1 class="text-h4 text-md-h3 font-weight-bold mb-3">
-            Amigo Oculto da Marrecada
-          </h1>
-          <p class="text-body-1 opacity-90 mb-0">
-            Cadastre a galera, sorteie em um clique e envie o link individual no WhatsApp.
-            Cada pessoa tira exatamente uma, todo mundo é sorteado e ninguém vê o papelzinho do
-            outro — nem quem organizou!
+  <div class="d-flex flex-column ga-7">
+    <!-- Invitation / Hero -->
+    <section class="hero-panel pa-6 pa-md-9">
+      <div class="d-flex flex-column flex-md-row align-md-center ga-7">
+        <div class="flex-grow-1">
+          <p class="eyebrow eyebrow--light mb-3">Sorteio de confraternização</p>
+          <h1 class="hero-title mb-4">Amigo Oculto<br />da Marrecada</h1>
+          <p class="hero-lead mb-7">
+            Reúna a turma, sorteie em um clique e envie o link individual de cada pessoa. Todos
+            tiram exatamente uma, ninguém tira a si mesmo e o segredo fica protegido.
           </p>
-        </v-col>
-        <v-col cols="12" md="4" class="d-none d-md-flex justify-center">
+
+          <div class="hero-steps">
+            <div class="hero-step">
+              <span class="step-number">01</span>
+              <div>
+                <strong>Monte a lista</strong>
+                <span>Adicione os nomes um a um ou cole direto do grupo.</span>
+              </div>
+            </div>
+            <div class="hero-step">
+              <span class="step-number">02</span>
+              <div>
+                <strong>Sorteio garantido</strong>
+                <span>O algoritmo impede auto-sorteio e não deixa ninguém de fora.</span>
+              </div>
+            </div>
+            <div class="hero-step">
+              <span class="step-number">03</span>
+              <div>
+                <strong>Segredo com PIN</strong>
+                <span>Cada pessoa trava o próprio link com um PIN de 4 números.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-emblem d-none d-md-flex">
           <img
             src="/marreco.png"
             alt="Ilustração do Marreco Natalino"
-            width="136"
-            height="136"
+            width="150"
+            height="150"
             fetchpriority="high"
-            class="marreco-img marreco-hero"
+            class="marreco-img"
           />
-        </v-col>
-      </v-row>
-
-      <v-divider class="my-5 border-opacity-25" color="white" />
-
-      <v-row dense>
-        <v-col cols="12" sm="4">
-          <div class="d-flex align-start ga-2">
-            <v-icon icon="mdi-numeric-1-circle" color="secondary" />
-            <div class="text-body-2">
-              <strong>Monte a lista:</strong> adicione os nomes um a um ou cole direto do grupo.
-            </div>
-          </div>
-        </v-col>
-        <v-col cols="12" sm="4">
-          <div class="d-flex align-start ga-2">
-            <v-icon icon="mdi-numeric-2-circle" color="secondary" />
-            <div class="text-body-2">
-              <strong>Bijeção garantida:</strong> algoritmo impede auto-sorteio ou alguém sobrar.
-            </div>
-          </div>
-        </v-col>
-        <v-col cols="12" sm="4">
-          <div class="d-flex align-start ga-2">
-            <v-icon icon="mdi-numeric-3-circle" color="secondary" />
-            <div class="text-body-2">
-              <strong>PIN no 1º acesso:</strong> cada marreco trava seu link com 4 dígitos.
-            </div>
-          </div>
-        </v-col>
-      </v-row>
-    </v-card>
+        </div>
+      </div>
+    </section>
 
     <!-- Main Creation Form -->
-    <v-card class="pa-5 pa-md-7">
-      <h2 id="create-draw-heading" class="text-h5 font-weight-bold mb-1">
-        Criar Novo Sorteio
-      </h2>
-      <p class="text-body-2 text-medium-emphasis mb-6">
-        Preencha os dados da confraternização e adicione todos os participantes antes de sortear.
-      </p>
+    <v-card class="pa-5 pa-md-8">
+      <div class="mb-7">
+        <p class="eyebrow mb-2">Novo sorteio</p>
+        <h2 id="create-draw-heading" class="section-title mb-2">Criar novo sorteio</h2>
+        <p class="text-body-2 text-medium-emphasis mb-0">
+          Preencha os dados da confraternização e adicione todos os participantes antes de sortear.
+        </p>
+      </div>
 
       <v-form
         aria-labelledby="create-draw-heading"
@@ -312,20 +307,14 @@ function formatDateTime(iso: string): string {
           </v-col>
         </v-row>
 
-        <v-divider class="my-5" />
+        <v-divider class="my-6" />
 
         <!-- Participant Adder Section -->
-        <div class="d-flex flex-wrap align-center justify-space-between ga-2 mb-3">
+        <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-4">
           <div>
-            <h3 class="text-h6 font-weight-bold">
+            <h3 class="section-title mb-1" style="font-size: 1.15rem">
               Participantes
-              <v-chip
-                size="small"
-                :color="participantCount >= 3 ? 'primary' : 'default'"
-                class="ml-2 font-weight-bold"
-              >
-                {{ participantCount }}
-              </v-chip>
+              <span class="count-badge">{{ participantCount }}</span>
             </h3>
             <p class="text-caption text-medium-emphasis mb-0">
               Use nomes únicos ou apelidos (ex: "João Pedro", "João Lucas") para ninguém confundir.
@@ -335,7 +324,7 @@ function formatDateTime(iso: string): string {
           <div class="d-flex ga-2">
             <v-btn
               type="button"
-              variant="tonal"
+              variant="outlined"
               color="primary"
               size="small"
               prepend-icon="mdi-playlist-plus"
@@ -357,7 +346,7 @@ function formatDateTime(iso: string): string {
           </div>
         </div>
 
-        <div class="d-flex flex-column flex-sm-row align-stretch align-sm-start ga-3 mb-4">
+        <div class="d-flex flex-column flex-sm-row align-stretch align-sm-start ga-3 mb-5">
           <v-text-field
             ref="nameFieldRef"
             v-model="newName"
@@ -376,8 +365,8 @@ function formatDateTime(iso: string): string {
 
           <v-btn
             type="button"
-            color="secondary"
-            variant="elevated"
+            color="primary"
+            variant="flat"
             size="large"
             height="48"
             prepend-icon="mdi-plus"
@@ -391,19 +380,15 @@ function formatDateTime(iso: string): string {
         <v-sheet
           v-if="participantCount === 0"
           rounded="lg"
-          border
-          class="pa-6 text-center text-medium-emphasis mb-5 bg-surface-light"
+          class="pa-7 text-center text-medium-emphasis mb-6 empty-state"
         >
-          <v-icon icon="mdi-account-group-outline" size="36" class="mb-2 opacity-70" />
-          <div class="text-body-2 font-weight-medium">
-            Nenhum marreco adicionado ainda.
-          </div>
+          <div class="empty-title mb-1">Nenhum participante ainda</div>
           <div class="text-caption">
             Adicione pelo menos 3 pessoas para um sorteio com mistério.
           </div>
         </v-sheet>
 
-        <div v-else class="mb-5">
+        <div v-else class="mb-6">
           <v-alert
             v-if="participantCount === 2"
             type="info"
@@ -415,24 +400,21 @@ function formatDateTime(iso: string): string {
             <strong>3 ou mais participantes</strong> para manter o segredo!
           </v-alert>
 
-          <v-sheet rounded="lg" border class="pa-3">
+          <v-sheet rounded="lg" border class="pa-4">
             <div class="d-flex flex-wrap ga-2" role="list" aria-label="Participantes cadastrados">
               <v-chip
                 v-for="(person, index) in participants"
                 :key="person"
                 role="listitem"
                 color="primary"
-                variant="tonal"
+                variant="outlined"
                 size="large"
                 closable
+                class="participant-chip"
                 :close-label="`Remover ${person}`"
                 @click:close="removeParticipant(index)"
               >
-                <template #prepend>
-                  <v-avatar color="primary" size="22" class="mr-2 text-caption font-weight-bold">
-                    {{ index + 1 }}
-                  </v-avatar>
-                </template>
+                <span class="chip-index">{{ String(index + 1).padStart(2, '0') }}</span>
                 <span class="font-weight-medium">{{ person }}</span>
               </v-chip>
             </div>
@@ -444,52 +426,53 @@ function formatDateTime(iso: string): string {
           type="error"
           variant="tonal"
           role="alert"
-          class="mb-5"
+          class="mb-6"
           prepend-icon="mdi-alert-circle-outline"
         >
           {{ submitError }}
         </v-alert>
 
-        <div class="d-flex flex-column flex-sm-row align-center justify-space-between ga-4 pt-2">
+        <div class="d-flex flex-column flex-sm-row align-center justify-space-between ga-4 pt-1">
           <div class="text-caption text-medium-emphasis d-flex align-center ga-2">
             <v-icon icon="mdi-lock-check-outline" size="18" color="primary" />
             <span>
-              Fique tranquilo, ao sortear não é possível saber quem tirou quem, nem mesmo quem organizou.
+              Nem o organizador consegue ver quem tirou quem. O sigilo é garantido pelo banco.
             </span>
           </div>
 
           <v-btn
             type="submit"
             color="primary"
+            variant="flat"
             size="x-large"
             prepend-icon="mdi-shuffle-variant"
             :loading="isSubmitting"
             :disabled="isSubmitting"
-            class="px-8 font-weight-bold w-100 w-sm-auto"
+            class="px-8 w-100 w-sm-auto"
           >
-            Sortear Amigo Oculto
+            Sortear amigo oculto
           </v-btn>
         </div>
       </v-form>
     </v-card>
 
     <!-- Saved Draws on This Browser -->
-    <v-card v-if="savedDraws.length > 0" class="pa-5 pa-md-6">
-      <div class="d-flex align-center ga-2 mb-3">
-        <v-icon icon="mdi-history" color="primary" />
-        <h2 class="text-h6 font-weight-bold">Sorteios criados neste aparelho</h2>
+    <v-card v-if="savedDraws.length > 0" class="pa-5 pa-md-7">
+      <div class="mb-4">
+        <p class="eyebrow mb-2">Neste aparelho</p>
+        <h2 class="section-title mb-1">Sorteios criados</h2>
+        <p class="text-body-2 text-medium-emphasis mb-0">
+          Atalhos salvos no seu navegador para acompanhar quem já visualizou ou reenviar links.
+        </p>
       </div>
-      <p class="text-body-2 text-medium-emphasis mb-4">
-        Atalhos salvos no seu navegador para acompanhar quem já visualizou ou reenviar links:
-      </p>
 
       <v-list lines="two" border rounded="lg" class="py-0">
         <template v-for="(item, idx) in savedDraws" :key="item.adminToken">
           <v-divider v-if="idx > 0" />
           <v-list-item :to="{ name: 'organizer', params: { adminToken: item.adminToken } }">
             <template #prepend>
-              <v-avatar color="primary" variant="tonal">
-                <v-icon icon="mdi-gift-outline" />
+              <v-avatar color="secondary" variant="tonal" size="40">
+                <span class="monogram">{{ item.title.charAt(0).toUpperCase() }}</span>
               </v-avatar>
             </template>
 
@@ -505,12 +488,12 @@ function formatDateTime(iso: string): string {
               <div class="d-flex align-center ga-1">
                 <v-btn
                   type="button"
-                  variant="tonal"
+                  variant="outlined"
                   color="primary"
                   size="small"
                   :to="{ name: 'organizer', params: { adminToken: item.adminToken } }"
                 >
-                  Abrir Painel
+                  Abrir painel
                 </v-btn>
                 <v-btn
                   type="button"
@@ -529,8 +512,9 @@ function formatDateTime(iso: string): string {
 
     <!-- Bulk Paste Dialog -->
     <v-dialog v-model="showBulkDialog" max-width="520">
-      <v-card class="pa-5">
-        <h3 class="text-h6 font-weight-bold mb-1">Colar Lista de Participantes</h3>
+      <v-card class="pa-5 pa-md-6">
+        <p class="eyebrow mb-2">Importar lista</p>
+        <h3 class="section-title mb-2">Colar participantes</h3>
         <p class="text-body-2 text-medium-emphasis mb-4">
           Cole um nome por linha (ou separados por vírgula). Nomes repetidos são ignorados
           automaticamente.
@@ -546,17 +530,15 @@ function formatDateTime(iso: string): string {
         />
 
         <div class="d-flex justify-end ga-2 mt-2">
-          <v-btn type="button" variant="text" @click="showBulkDialog = false">
-            Cancelar
-          </v-btn>
+          <v-btn type="button" variant="text" @click="showBulkDialog = false">Cancelar</v-btn>
           <v-btn
             type="button"
             color="primary"
-            variant="elevated"
+            variant="flat"
             prepend-icon="mdi-check"
             @click="importBulkNames"
           >
-            Adicionar à Lista
+            Adicionar à lista
           </v-btn>
         </div>
       </v-card>

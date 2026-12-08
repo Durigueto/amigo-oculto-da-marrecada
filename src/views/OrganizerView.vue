@@ -208,87 +208,69 @@ async function confirmDeleteDraw() {
   <div>
     <!-- Loading State -->
     <v-card v-if="isLoading" class="pa-8 text-center">
-      <v-progress-circular indeterminate color="primary" size="48" class="mb-4" />
-      <div class="text-h6 font-weight-medium">Carregando painel do sorteio...</div>
+      <v-progress-circular indeterminate color="primary" size="44" class="mb-4" />
+      <div class="section-title" style="font-size: 1.1rem">Carregando painel do sorteio...</div>
     </v-card>
 
     <!-- Error State -->
     <v-card v-else-if="loadError" class="pa-6 pa-md-8 text-center">
-      <v-icon icon="mdi-alert-octagon-outline" color="error" size="56" class="mb-3" />
-      <h1 class="text-h5 font-weight-bold mb-2">Não encontramos este painel</h1>
+      <v-icon icon="mdi-alert-octagon-outline" color="error" size="46" class="mb-3" />
+      <h1 class="section-title mb-2">Não encontramos este painel</h1>
       <p class="text-body-1 text-medium-emphasis mb-6">
         {{ loadError }}
       </p>
-      <v-btn color="primary" to="/" prepend-icon="mdi-home-outline">
-        Voltar ao Início
-      </v-btn>
+      <v-btn color="primary" to="/" prepend-icon="mdi-home-outline">Voltar ao início</v-btn>
     </v-card>
 
     <!-- Dashboard Content -->
-    <div v-else-if="dashboard" class="d-flex flex-column ga-6">
-      <!-- Header Summary Card -->
-      <v-card class="hero-gradient pa-6 pa-md-7">
-        <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-3">
-          <v-chip
-            color="secondary"
-            variant="elevated"
-            size="small"
-            class="font-weight-bold"
-            prepend-icon="mdi-crown-outline"
-          >
-            Painel do Organizador
-          </v-chip>
+    <div v-else-if="dashboard" class="d-flex flex-column ga-7">
+      <!-- Header Summary -->
+      <section class="hero-panel pa-6 pa-md-8">
+        <div class="d-flex flex-wrap align-start justify-space-between ga-3 mb-5">
+          <p class="eyebrow eyebrow--light mb-0">Painel do organizador</p>
 
           <v-btn
             type="button"
-            variant="tonal"
+            variant="outlined"
             color="white"
             size="small"
             prepend-icon="mdi-content-copy"
             @click="copyText(buildOrganizerUrl(), 'Link do painel do organizador copiado!')"
           >
-            Salvar Link deste Painel
+            Salvar link do painel
           </v-btn>
         </div>
 
-        <h1 class="text-h4 font-weight-bold mb-2">
+        <h1 class="hero-title hero-title--sm mb-4">
           {{ dashboard.draw.title }}
         </h1>
 
-        <div class="d-flex flex-wrap ga-3 mt-3">
-          <v-chip
-            v-if="dashboard.draw.suggested_value"
-            variant="tonal"
-            color="white"
-            prepend-icon="mdi-cash-multiple"
-          >
-            Valor: {{ dashboard.draw.suggested_value }}
-          </v-chip>
-          <v-chip
-            v-if="dashboard.draw.event_date"
-            variant="tonal"
-            color="white"
-            prepend-icon="mdi-calendar-star"
-          >
-            {{ formatEventDate(dashboard.draw.event_date) }}
-          </v-chip>
-          <v-chip variant="tonal" color="white" prepend-icon="mdi-account-group">
-            {{ participants.length }} participantes
-          </v-chip>
+        <div class="hero-meta mb-4">
+          <div v-if="dashboard.draw.suggested_value" class="meta-item">
+            <span class="meta-label">Valor sugerido</span>
+            <span>{{ dashboard.draw.suggested_value }}</span>
+          </div>
+          <div v-if="dashboard.draw.event_date" class="meta-item">
+            <span class="meta-label">Data</span>
+            <span>{{ formatEventDate(dashboard.draw.event_date) }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Participantes</span>
+            <span>{{ participants.length }}</span>
+          </div>
         </div>
 
-        <p v-if="dashboard.draw.notes" class="text-body-2 opacity-90 mt-4 mb-0">
+        <p v-if="dashboard.draw.notes" class="hero-lead mb-0">
           <strong>Recado:</strong> {{ dashboard.draw.notes }}
         </p>
-      </v-card>
+      </section>
 
-      <!-- Privacy Guarantee + Progress Bar -->
-      <v-card class="pa-5 pa-md-6">
-        <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-3">
+      <!-- Privacy Guarantee + Progress -->
+      <v-card class="pa-5 pa-md-7">
+        <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-4">
           <div>
-            <h2 class="text-h6 font-weight-bold">
-              Acompanhamento da Marrecada
-            </h2>
+            <p class="eyebrow mb-2">Acompanhamento</p>
+            <h2 class="section-title mb-1">Status da marrecada</h2>
             <p class="text-body-2 text-medium-emphasis mb-0">
               <strong>{{ revealedCount }} de {{ participants.length }}</strong> participantes já
               abriram seu link e criaram seu PIN.
@@ -298,34 +280,34 @@ async function confirmDeleteDraw() {
           <div class="d-flex flex-wrap ga-2">
             <v-btn
               type="button"
-              variant="tonal"
+              variant="outlined"
               color="primary"
               size="small"
               prepend-icon="mdi-refresh"
               :loading="isRefreshing"
               @click="loadDashboard(true)"
             >
-              Atualizar Status
+              Atualizar status
             </v-btn>
             <v-btn
               type="button"
-              variant="outlined"
+              variant="tonal"
               color="primary"
               size="small"
               prepend-icon="mdi-content-copy"
               @click="copyAllParticipantLinks"
             >
-              Copiar Todos os Links
+              Copiar todos os links
             </v-btn>
           </div>
         </div>
 
         <v-progress-linear
           :model-value="progressPercent"
-          color="success"
-          height="12"
+          color="primary"
+          height="6"
           rounded
-          class="mb-4"
+          class="mb-5"
         />
 
         <v-alert
@@ -334,17 +316,18 @@ async function confirmDeleteDraw() {
           density="comfortable"
           prepend-icon="mdi-eye-off-outline"
         >
-          <strong>Sigilo Total Ativo:</strong> Os pares sorteados ficam isolados no banco de dados
-          e exigem o PIN individual de cada participante. Nem este painel de organizador tem acesso
-          a quem tirou quem.
+          <strong>Sigilo total:</strong> os pares sorteados ficam isolados no banco de dados e
+          exigem o PIN individual de cada participante. Nem este painel tem acesso a quem tirou
+          quem.
         </v-alert>
       </v-card>
 
       <!-- Individual Participant Links -->
-      <v-card class="pa-5 pa-md-6">
-        <div class="d-flex flex-column flex-sm-row align-sm-center justify-space-between ga-3 mb-4">
+      <v-card class="pa-5 pa-md-7">
+        <div class="d-flex flex-column flex-sm-row align-sm-center justify-space-between ga-3 mb-5">
           <div>
-            <h2 class="text-h6 font-weight-bold">Links Individuais</h2>
+            <p class="eyebrow mb-2">Convites</p>
+            <h2 class="section-title mb-1">Links individuais</h2>
             <p class="text-body-2 text-medium-emphasis mb-0">
               Envie para cada pessoa o seu respectivo link pelo WhatsApp.
             </p>
@@ -367,18 +350,10 @@ async function confirmDeleteDraw() {
         <v-list lines="two" border rounded="lg" class="py-0">
           <template v-for="(person, index) in filteredParticipants" :key="person.id">
             <v-divider v-if="index > 0" />
-            <v-list-item class="py-3">
+            <v-list-item class="py-4">
               <template #prepend>
-                <v-avatar :color="person.has_pin ? 'success' : 'secondary'" variant="tonal">
-                  <v-icon
-                    :icon="
-                      person.is_locked
-                        ? 'mdi-lock-alert-outline'
-                        : person.has_pin
-                          ? 'mdi-check-decagram'
-                          : 'mdi-clock-outline'
-                    "
-                  />
+                <v-avatar color="secondary" variant="tonal" size="40">
+                  <span class="monogram">{{ person.name.charAt(0).toUpperCase() }}</span>
                 </v-avatar>
               </template>
 
@@ -386,44 +361,16 @@ async function confirmDeleteDraw() {
                 {{ person.name }}
               </v-list-item-title>
 
-              <v-list-item-subtitle class="d-flex flex-wrap align-center ga-2">
-                <v-chip
-                  v-if="person.is_locked"
-                  size="x-small"
-                  color="warning"
-                  variant="tonal"
-                  prepend-icon="mdi-timer-lock-outline"
-                >
-                  PIN bloqueado temporariamente
-                </v-chip>
-                <v-chip
-                  v-else-if="person.has_pin"
-                  size="x-small"
-                  color="success"
-                  variant="tonal"
-                  prepend-icon="mdi-lock-check"
-                >
-                  Já viu · Protegido por PIN
-                </v-chip>
-                <v-chip
-                  v-else
-                  size="x-small"
-                  color="secondary"
-                  variant="tonal"
-                  prepend-icon="mdi-email-outline"
-                >
-                  Aguardando 1º acesso
-                </v-chip>
+              <v-list-item-subtitle class="d-flex flex-wrap align-center ga-3">
+                <span v-if="person.is_locked" class="status status--locked">
+                  PIN bloqueado
+                </span>
+                <span v-else-if="person.has_pin" class="status status--ok">
+                  Já viu · protegido por PIN
+                </span>
+                <span v-else class="status status--waiting">Aguardando 1º acesso</span>
 
-                <v-chip
-                  v-if="person.wishlist"
-                  size="x-small"
-                  color="primary"
-                  variant="outlined"
-                  prepend-icon="mdi-gift-open-outline"
-                >
-                  Deixou dica de presente
-                </v-chip>
+                <span v-if="person.wishlist" class="status-note">Deixou dica de presente</span>
 
                 <span v-if="person.revealed_at" class="text-caption text-medium-emphasis">
                   Aberto em {{ formatRevealedAt(person.revealed_at) }}
@@ -434,21 +381,21 @@ async function confirmDeleteDraw() {
                 <div class="d-flex flex-wrap align-center justify-end ga-2 ml-2">
                   <v-btn
                     type="button"
-                    variant="tonal"
+                    variant="outlined"
                     color="primary"
                     size="small"
                     prepend-icon="mdi-content-copy"
                     @click="copyParticipantLink(person)"
                   >
-                    Copiar Link
+                    Copiar link
                   </v-btn>
 
                   <v-btn
                     :href="buildWhatsAppUrl(person)"
                     target="_blank"
                     rel="noopener noreferrer"
-                    color="success"
-                    variant="elevated"
+                    color="primary"
+                    variant="flat"
                     size="small"
                     prepend-icon="mdi-whatsapp"
                   >
@@ -494,11 +441,12 @@ async function confirmDeleteDraw() {
       max-width="460"
       @update:model-value="(val) => !val && (participantToReset = null)"
     >
-      <v-card v-if="participantToReset" class="pa-5">
-        <h3 class="text-h6 font-weight-bold mb-2">
+      <v-card v-if="participantToReset" class="pa-5 pa-md-6">
+        <p class="eyebrow mb-2">Segurança</p>
+        <h3 class="section-title mb-3">
           Resetar PIN de {{ participantToReset.name }}?
         </h3>
-        <p class="text-body-2 text-medium-emphasis mb-4">
+        <p class="text-body-2 text-medium-emphasis mb-5">
           O amigo oculto sorteado <strong>continuará exatamente o mesmo</strong>, mas o PIN atual
           será removido para que {{ participantToReset.name }} cadastre um novo PIN de 4 números ao
           abrir o link.
@@ -515,12 +463,12 @@ async function confirmDeleteDraw() {
           <v-btn
             type="button"
             color="warning"
-            variant="elevated"
+            variant="flat"
             :loading="isResettingPin"
             :disabled="isResettingPin"
             @click="confirmResetPin"
           >
-            Confirmar Reset de PIN
+            Confirmar reset
           </v-btn>
         </div>
       </v-card>
@@ -528,9 +476,10 @@ async function confirmDeleteDraw() {
 
     <!-- Delete Draw Confirmation Dialog -->
     <v-dialog v-model="showDeleteDialog" max-width="460">
-      <v-card class="pa-5">
-        <h3 class="text-h6 font-weight-bold mb-2">Excluir sorteio permanentemente?</h3>
-        <p class="text-body-2 text-medium-emphasis mb-4">
+      <v-card class="pa-5 pa-md-6">
+        <p class="eyebrow mb-2">Atenção</p>
+        <h3 class="section-title mb-3">Excluir sorteio permanentemente?</h3>
+        <p class="text-body-2 text-medium-emphasis mb-5">
           Todos os links individuais e os pares deste sorteio serão apagados do banco de dados e
           não poderão ser recuperados.
         </p>
@@ -546,12 +495,12 @@ async function confirmDeleteDraw() {
           <v-btn
             type="button"
             color="error"
-            variant="elevated"
+            variant="flat"
             :loading="isDeletingDraw"
             :disabled="isDeletingDraw"
             @click="confirmDeleteDraw"
           >
-            Sim, Excluir Sorteio
+            Sim, excluir sorteio
           </v-btn>
         </div>
       </v-card>
