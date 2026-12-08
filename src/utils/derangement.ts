@@ -20,6 +20,15 @@ function secureRandomInt(maxExclusive: number): number {
   return value % maxExclusive
 }
 
+/**
+ * Generates an unbiased random derangement (permutation with zero fixed points)
+ * using CSPRNG Fisher-Yates rejection sampling with a deterministic cycle fallback.
+ *
+ * Mathematical guarantees:
+ * 1. Every participant draws exactly one friend.
+ * 2. Every participant is drawn by exactly one friend (bijection).
+ * 3. No participant ever draws themselves.
+ */
 export function generateDerangement<T>(items: readonly T[]): Pairing<T>[] {
   const n = items.length
   if (n < 2) {
@@ -53,6 +62,7 @@ export function generateDerangement<T>(items: readonly T[]): Pairing<T>[] {
     }
   }
 
+  // Deterministic CSPRNG cycle fallback if 60 rejection attempts ever miss
   const cycle = [...indices]
   for (let i = n - 1; i > 0; i--) {
     const j = secureRandomInt(i + 1)
@@ -72,6 +82,9 @@ export function generateDerangement<T>(items: readonly T[]): Pairing<T>[] {
   }))
 }
 
+/**
+ * Verifies that a set of pairings forms a strict derangement over all participants.
+ */
 export function verifyDerangement<T>(
   participants: readonly T[],
   pairings: readonly Pairing<T>[],

@@ -31,11 +31,11 @@ onBeforeUnmount(() => {
           class="d-flex align-center text-decoration-none text-high-emphasis ga-3"
         >
           <img
-            src="/marreco.svg"
+            src="/marreco.png"
             alt="Logo Amigo Oculto da Marrecada"
             width="38"
             height="38"
-            class="rounded-lg"
+            class="marreco-img"
           />
           <div>
             <div class="text-subtitle-1 font-weight-bold lh-tight">

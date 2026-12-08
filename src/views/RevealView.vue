@@ -63,6 +63,7 @@ watch(
 const isFirstAccess = computed(() => ticket.value !== null && !ticket.value.has_pin)
 
 function handlePinInput(val: string) {
+  // Keep only digits while preserving smooth single-field typing/pasting
   const digitsOnly = val.replace(/\D+/g, '').slice(0, 4)
   if (digitsOnly !== pin.value) {
     pin.value = digitsOnly
@@ -145,11 +146,13 @@ function formatEventDate(dateStr: string): string {
 
 <template>
   <div class="mx-auto" style="max-width: 640px">
+    <!-- Loading -->
     <v-card v-if="isLoading" class="pa-8 text-center">
       <v-progress-circular indeterminate color="primary" size="48" class="mb-4" />
       <div class="text-h6 font-weight-medium">Buscando seu papelzinho...</div>
     </v-card>
 
+    <!-- Invalid Token -->
     <v-card v-else-if="loadError" class="pa-6 pa-md-8 text-center">
       <v-icon icon="mdi-link-off" color="error" size="56" class="mb-3" />
       <h1 class="text-h5 font-weight-bold mb-2">Link inválido ou expirado</h1>
@@ -161,15 +164,17 @@ function formatEventDate(dateStr: string): string {
       </v-btn>
     </v-card>
 
+    <!-- Participant Ticket -->
     <div v-else-if="ticket" class="d-flex flex-column ga-5">
+      <!-- Greeting Header -->
       <v-card class="hero-gradient pa-6">
         <div class="d-flex align-center ga-3 mb-3">
           <img
-            src="/marreco.svg"
+            src="/marreco.png"
             alt="Marreco Natalino"
             width="48"
             height="48"
-            class="rounded-lg elevation-2"
+            class="marreco-img"
           />
           <div>
             <div class="text-overline opacity-90 lh-tight">
@@ -207,6 +212,7 @@ function formatEventDate(dateStr: string): string {
         </p>
       </v-card>
 
+      <!-- Step A: Locked / First-Time PIN Form -->
       <v-card v-if="!unlockedData" class="pa-6 pa-md-7">
         <div class="d-flex align-center ga-3 mb-2">
           <v-avatar :color="isFirstAccess ? 'secondary' : 'primary'" variant="tonal">
@@ -303,6 +309,7 @@ function formatEventDate(dateStr: string): string {
         </v-form>
       </v-card>
 
+      <!-- Step B: Unlocked Secret Friend Card -->
       <template v-else>
         <v-card class="reveal-mystery-card pa-6 pa-md-8 text-center" elevation="4">
           <v-chip
@@ -347,6 +354,7 @@ function formatEventDate(dateStr: string): string {
           </div>
         </v-card>
 
+        <!-- Friend's Gift Tips -->
         <v-card v-if="isFriendNameVisible" class="pa-5 pa-md-6">
           <div class="d-flex align-center ga-2 mb-2">
             <v-icon icon="mdi-lightbulb-on-outline" color="secondary" />
@@ -365,6 +373,7 @@ function formatEventDate(dateStr: string): string {
         </v-card>
       </template>
 
+      <!-- Participant's Own Wishlist Form (available anytime on their link) -->
       <v-card class="pa-5 pa-md-6">
         <h2 id="wishlist-heading" class="text-subtitle-1 font-weight-bold mb-1">
           🎁 Suas dicas de presente (opcional)

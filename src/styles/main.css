@@ -29,6 +29,7 @@ body {
     sans-serif;
 }
 
+/* Preserve >= 16px input text on mobile to prevent involuntary iOS zoom */
 input,
 textarea,
 select {
@@ -68,3 +69,14 @@ select {
   font-size: 1.35rem !important;
   text-align: center;
 }
+
+.marreco-img {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+}
+
+.marreco-hero {
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.32));
+}
+

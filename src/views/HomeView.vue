@@ -107,6 +107,7 @@ function importBulkNames() {
 async function handleCreateDraw() {
   submitError.value = ''
 
+  // If the user typed a name in the field and forgot to click "Adicionar", include it gracefully
   if (normalizeName(newName.value)) {
     addSingleParticipant()
     if (nameInputError.value) {
@@ -128,6 +129,7 @@ async function handleCreateDraw() {
     return
   }
 
+  // Pre-verify local derangement feasibility before calling the backend RPC
   const precheck = verifyDerangement(
     participants.value,
     generateDerangement(participants.value),
@@ -186,6 +188,7 @@ function formatDateTime(iso: string): string {
 
 <template>
   <div class="d-flex flex-column ga-6">
+    <!-- Hero Banner -->
     <v-card class="hero-gradient pa-6 pa-md-8" elevation="3">
       <v-row align="center">
         <v-col cols="12" md="8">
@@ -209,11 +212,12 @@ function formatDateTime(iso: string): string {
         </v-col>
         <v-col cols="12" md="4" class="d-none d-md-flex justify-center">
           <img
-            src="/marreco.svg"
+            src="/marreco.png"
             alt="Ilustração do Marreco Natalino"
             width="136"
             height="136"
-            class="elevation-4 rounded-xl"
+            fetchpriority="high"
+            class="marreco-img marreco-hero"
           />
         </v-col>
       </v-row>
@@ -248,6 +252,7 @@ function formatDateTime(iso: string): string {
       </v-row>
     </v-card>
 
+    <!-- Main Creation Form -->
     <v-card class="pa-5 pa-md-7">
       <h2 id="create-draw-heading" class="text-h5 font-weight-bold mb-1">
         Criar Novo Sorteio
@@ -318,6 +323,7 @@ function formatDateTime(iso: string): string {
 
         <v-divider class="my-5" />
 
+        <!-- Participant Adder Section -->
         <div class="d-flex flex-wrap align-center justify-space-between ga-2 mb-3">
           <div>
             <h3 class="text-h6 font-weight-bold">
@@ -390,6 +396,7 @@ function formatDateTime(iso: string): string {
           </v-btn>
         </div>
 
+        <!-- Participant List -->
         <v-sheet
           v-if="participantCount === 0"
           rounded="lg"
@@ -475,6 +482,7 @@ function formatDateTime(iso: string): string {
       </v-form>
     </v-card>
 
+    <!-- Saved Draws on This Browser -->
     <v-card v-if="savedDraws.length > 0" class="pa-5 pa-md-6">
       <div class="d-flex align-center ga-2 mb-3">
         <v-icon icon="mdi-history" color="primary" />
@@ -528,6 +536,7 @@ function formatDateTime(iso: string): string {
       </v-list>
     </v-card>
 
+    <!-- Bulk Paste Dialog -->
     <v-dialog v-model="showBulkDialog" max-width="520">
       <v-card class="pa-5">
         <h3 class="text-h6 font-weight-bold mb-1">Colar Lista de Participantes</h3>

@@ -206,11 +206,13 @@ async function confirmDeleteDraw() {
 
 <template>
   <div>
+    <!-- Loading State -->
     <v-card v-if="isLoading" class="pa-8 text-center">
       <v-progress-circular indeterminate color="primary" size="48" class="mb-4" />
       <div class="text-h6 font-weight-medium">Carregando painel do sorteio...</div>
     </v-card>
 
+    <!-- Error State -->
     <v-card v-else-if="loadError" class="pa-6 pa-md-8 text-center">
       <v-icon icon="mdi-alert-octagon-outline" color="error" size="56" class="mb-3" />
       <h1 class="text-h5 font-weight-bold mb-2">Não encontramos este painel</h1>
@@ -222,7 +224,9 @@ async function confirmDeleteDraw() {
       </v-btn>
     </v-card>
 
+    <!-- Dashboard Content -->
     <div v-else-if="dashboard" class="d-flex flex-column ga-6">
+      <!-- Header Summary Card -->
       <v-card class="hero-gradient pa-6 pa-md-7">
         <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-3">
           <v-chip
@@ -278,6 +282,7 @@ async function confirmDeleteDraw() {
         </p>
       </v-card>
 
+      <!-- Privacy Guarantee + Progress Bar -->
       <v-card class="pa-5 pa-md-6">
         <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-3">
           <div>
@@ -335,6 +340,7 @@ async function confirmDeleteDraw() {
         </v-alert>
       </v-card>
 
+      <!-- Individual Participant Links -->
       <v-card class="pa-5 pa-md-6">
         <div class="d-flex flex-column flex-sm-row align-sm-center justify-space-between ga-3 mb-4">
           <div>
@@ -467,6 +473,7 @@ async function confirmDeleteDraw() {
         </v-list>
       </v-card>
 
+      <!-- Danger Zone -->
       <div class="d-flex justify-end">
         <v-btn
           type="button"
@@ -481,6 +488,7 @@ async function confirmDeleteDraw() {
       </div>
     </div>
 
+    <!-- Reset PIN Confirmation Dialog -->
     <v-dialog
       :model-value="participantToReset !== null"
       max-width="460"
@@ -518,6 +526,7 @@ async function confirmDeleteDraw() {
       </v-card>
     </v-dialog>
 
+    <!-- Delete Draw Confirmation Dialog -->
     <v-dialog v-model="showDeleteDialog" max-width="460">
       <v-card class="pa-5">
         <h3 class="text-h6 font-weight-bold mb-2">Excluir sorteio permanentemente?</h3>
