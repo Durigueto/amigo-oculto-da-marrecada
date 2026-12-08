@@ -49,16 +49,6 @@ onBeforeUnmount(() => {
         <router-view />
       </v-container>
     </v-main>
-
-    <v-footer border="t" color="surface" class="py-4">
-      <v-container
-        class="d-flex flex-column flex-sm-row align-center justify-space-between ga-2 text-caption text-medium-emphasis py-0"
-        style="max-width: 960px"
-      >
-        <span>🦆 Amigo Oculto da Marrecada — Todos tiram um, ninguém fica de fora.</span>
-        <span>Pares protegidos com criptografia e PIN individual</span>
-      </v-container>
-    </v-footer>
   </v-app>
 </template>
 

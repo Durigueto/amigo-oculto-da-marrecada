@@ -399,7 +399,7 @@ function formatDateTime(iso: string): string {
             Nenhum marreco adicionado ainda.
           </div>
           <div class="text-caption">
-            Adicione pelo menos 3 pessoas para um sorteio com mistério (mínimo técnico: 2).
+            Adicione pelo menos 3 pessoas para um sorteio com mistério.
           </div>
         </v-sheet>
 
