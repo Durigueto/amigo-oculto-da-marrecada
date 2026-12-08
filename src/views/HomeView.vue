@@ -454,7 +454,7 @@ function formatDateTime(iso: string): string {
           <div class="text-caption text-medium-emphasis d-flex align-center ga-2">
             <v-icon icon="mdi-lock-check-outline" size="18" color="primary" />
             <span>
-              O sorteio acontece direto no servidor (Supabase Postgres) sem expor os pares.
+              Fique tranquilo, ao sortear não é possível saber quem tirou quem, nem mesmo quem organizou.
             </span>
           </div>
 
